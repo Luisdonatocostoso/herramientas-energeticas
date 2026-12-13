@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación Energética | EvalúaTuHogarPR</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  background: #06143D;
+  color: white;
+}
+.contenedor {
+  max-width: 650px;
+  margin: auto;
+  padding: 15px;
+  border-radius: 12px;
+  background: #06143D;
+}
+h1 {
+  color: #FFA000;
+  font-size: 23px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+.instrucciones {
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  background: #10234D;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.opcion:has(input:checked) {
+  background: #193D70;
+}
+input[type="checkbox"] {
+  accent-color: #FFA000;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.contador {
+  color: #FFA000;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+.barra {
+  height: 8px;
+  background: #263654;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.progreso {
+  width: 0%;
+  height: 100%;
+  background: #FFA000;
+  transition: width 0.3s;
+}
+#mensaje {
+  font-size: 13px;
+  line-height: 1.4;
+}
+button {
+  width: 100%;
+  background: #FFA000;
+  color: #06143D;
+  border: none;
+  border-radius: 25px;
+  padding: 14px 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  font-size: 11px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>¿Tu hogar necesita una evaluación?</h1>
+
+<p class="instrucciones">
+Marca las situaciones que aplican a tu hogar.
+</p>
+
+<label class="opcion">
+<input type="checkbox" value="Mi factura de LUMA continúa aumentando.">
+Mi factura de LUMA continúa aumentando.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Me preocupan los apagones.">
+Me preocupan los apagones.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Tengo placas solares y todavía pago facturas elevadas.">
+Tengo placas solares y todavía pago facturas elevadas.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Estoy considerando instalar energía solar.">
+Estoy considerando instalar energía solar.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Quiero instalar acondicionadores de aire adicionales.">
+Quiero instalar acondicionadores de aire adicionales.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Mi hogar se calienta demasiado durante el día.">
+Mi hogar se calienta demasiado durante el día.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Necesito proteger o sellar mi techo.">
+Necesito proteger o sellar mi techo.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Vivo alquilado y necesito respaldo energético.">
+Vivo alquilado y necesito respaldo energético.
+</label>
+
+<label class="opcion">
+<input type="checkbox" value="Quiero conocer alternativas antes de invertir.">
+Quiero conocer alternativas antes de invertir.
+</label>
+
+<div class="contador" id="contador">
+0 de 9 situaciones seleccionadas
+</div>
+
+<div class="barra">
+<div class="progreso" id="progreso"></div>
+</div>
+
+<p id="mensaje">
+Selecciona las situaciones con las que te identificas.
+</p>
+
+<button onclick="contactar()">
+Solicitar mi evaluación gratuita
+</button>
+
+<footer>
+Luis Donato | Consultor Energético<br>
+EvalúaTuHogarPR<br>
+El conocimiento es energía.
+</footer>
+
+</div>
+
+<script>
+const casillas = document.querySelectorAll(
+  'input[type="checkbox"]'
+);
+
+function actualizar() {
+  const cantidad = document.querySelectorAll(
+    'input[type="checkbox"]:checked'
+  ).length;
+
+  document.getElementById("contador").textContent =
+    cantidad + " de 9 situaciones seleccionadas";
+
+  document.getElementById("progreso").style.width =
+    (cantidad / 9 * 100) + "%";
+
+  document.getElementById("mensaje").textContent =
+    cantidad > 0
+    ? "Una evaluación energética gratuita puede ayudarte a conocer tus alternativas. Sin presión y sin compromiso."
+    : "Selecciona las situaciones con las que te identificas.";
+}
+
+casillas.forEach(casilla => {
+  casilla.addEventListener("change", actualizar);
+});
+
+function contactar() {
+  const seleccionadas = Array.from(
+    document.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    )
+  ).map(casilla => casilla.value);
+
+  let mensaje = "Hola Luis. Estoy leyendo la guía de EvalúaTuHogarPR y me interesa una evaluación energética gratuita.";
+
+  if (seleccionadas.length > 0) {
+    mensaje += "\n\nMe identifico con estas situaciones:\n";
+    mensaje += seleccionadas.map(
+      texto => "• " + texto
+    ).join("\n");
+  }
+
+  const url = "https://wa.me/17879226654?text=" +
+    encodeURIComponent(mensaje);
+
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+</script>
+
+</body>
+</html>
