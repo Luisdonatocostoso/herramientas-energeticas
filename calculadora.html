@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Energética | EvalúaTuHogarPR</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 15px;
+    background: #091538;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+.calculadora {
+    max-width: 620px;
+    margin: auto;
+}
+h1 {
+    color: #FFA000;
+    font-size: 22px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.entrada {
+    display: flex;
+    align-items: center;
+    background: #14254D;
+    border: 2px solid #1365CA;
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+}
+.simbolo {
+    color: #FFA000;
+    font-size: 25px;
+    font-weight: bold;
+}
+input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 5px 12px;
+    outline: none;
+}
+.entrada:focus-within {
+    border-color: #FFA000;
+}
+.resultado {
+    margin-bottom: 16px;
+}
+.fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+.cantidad {
+    color: #FFA000;
+    font-weight: bold;
+}
+.barra {
+    background: #24365B;
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progreso {
+    background: #1365CA;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+.nota {
+    font-size: 11px;
+    color: #CDD5E5;
+    line-height: 1.5;
+    margin: 14px 0;
+}
+.boton {
+    display: block;
+    background: #FFA000;
+    color: #091538;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 14px 10px;
+    border-radius: 30px;
+}
+.pie {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+<h1>¿Cuánto dinero destinas a electricidad?</h1>
+
+<label for="factura">Factura mensual promedio</label>
+
+<div class="entrada">
+    <span class="simbolo">$</span>
+    <input type="number" id="factura"
+           value="170" min="0" step="0.01"
+           inputmode="decimal">
+</div>
+
+<div id="resultados"></div>
+
+<p class="nota">
+Proyección ilustrativa manteniendo la factura mensual
+constante, sin considerar aumentos futuros.
+No representa un ahorro solar garantizado.
+</p>
+
+<a class="boton"
+   href="https://evaluatuhogarpr.com"
+   target="_blank"
+   rel="noopener noreferrer">
+Solicitar mi evaluación gratuita
+</a>
+
+<div class="pie">
+Luis Donato | Consultor Energético<br>
+EvalúaTuHogarPR<br>
+El conocimiento es energía.
+</div>
+
+</div>
+
+<script>
+const factura = document.getElementById("factura");
+const resultados = document.getElementById("resultados");
+const periodos = [1, 5, 10, 15, 25];
+
+const moneda = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2
+});
+
+function calcular() {
+    const mensual = Math.max(0, Number(factura.value) || 0);
+
+    resultados.innerHTML = periodos.map(anios => `
+        <div class="resultado">
+            <div class="fila">
+                <span>${anios} ${anios === 1 ? "año" : "años"}</span>
+                <span class="cantidad">
+                    ${moneda.format(mensual * 12 * anios)}
+                </span>
+            </div>
+            <div class="barra">
+                <div class="progreso"
+                     style="width:${mensual > 0 ? anios / 25 * 100 : 0}%">
+                </div>
+            </div>
+        </div>
+    `).join("");
+}
+
+factura.addEventListener("input", calcular);
+calcular();
+</script>
+
+</body>
+</html>
